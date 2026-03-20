@@ -15,11 +15,11 @@ public class Particle {
     
     Particle(ParticleFlavor flavor) {
         this.flavor = flavor;
-        lifespan = LIFESPANS.getOrDefault(flavor, -1);
+        this.lifespan = LIFESPANS.getOrDefault(flavor, -1);
     }
 
-    public Color color(){
-        switch (flavor) {
+    Color color(){
+        switch (this.flavor) {
             case ParticleFlavor.EMPTY:
                 return Color.BLACK;
             case ParticleFlavor.SAND:
@@ -41,5 +41,13 @@ public class Particle {
                 break;
         }
         return Color.BLACK;
+    }
+
+    void moveInto(Particle other) {
+        other.flavor = this.flavor;
+        other.lifespan = this.lifespan;
+
+        this.flavor = ParticleFlavor.EMPTY;
+        this.lifespan = -1;
     }
 }
