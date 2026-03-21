@@ -49,6 +49,19 @@ public class ParticleSimulator {
         return true;
     }
 
+    Particle getParticle(int x, int y) {
+        return this.validIndex(x, y) ? this.particles[x][y] : new Particle(ParticleFlavor.BARRIER);
+    }
+
+    public Map<Direction, Particle> getNeighbors(int x, int y) {
+        return Map.of(
+            Direction.UP, getParticle(x, y + 1),
+            Direction.DOWN, getParticle(x, y - 1),
+            Direction.RIGHT, getParticle(x + 1, y),
+            Direction.LEFT, getParticle(x - 1, y)
+        );
+    }
+
     public static void main() {
         ParticleSimulator particleSimulator = new ParticleSimulator(150, 150);
         StdDraw.setXscale(0, particleSimulator.width);
