@@ -62,6 +62,14 @@ public class ParticleSimulator {
         );
     }
 
+    public void tick() {
+        for (int i = 0; i < this.width; i++) {
+            for (int j = 0; j < this.height; j++) {
+                this.particles[i][j].fall(getNeighbors(i, j));
+            }
+        }
+    }
+
     public static void main() {
         ParticleSimulator particleSimulator = new ParticleSimulator(150, 150);
         StdDraw.setXscale(0, particleSimulator.width);

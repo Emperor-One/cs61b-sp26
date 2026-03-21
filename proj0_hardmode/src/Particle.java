@@ -13,12 +13,12 @@ public class Particle {
     public ParticleFlavor flavor;
     public int lifespan;
     
-    Particle(ParticleFlavor flavor) {
+    public Particle(ParticleFlavor flavor) {
         this.flavor = flavor;
         this.lifespan = LIFESPANS.getOrDefault(flavor, -1);
     }
 
-    Color color(){
+    public Color color(){
         switch (this.flavor) {
             case ParticleFlavor.EMPTY:
                 return Color.BLACK;
@@ -43,11 +43,20 @@ public class Particle {
         return Color.BLACK;
     }
 
-    void moveInto(Particle other) {
+    public void moveInto(Particle other) {
         other.flavor = this.flavor;
         other.lifespan = this.lifespan;
 
         this.flavor = ParticleFlavor.EMPTY;
         this.lifespan = -1;
     }
+
+    public void fall(Map<Direction, Particle> neighbors) {
+        Particle particleBelow = neighbors.get(Direction.DOWN);
+
+        if (particleBelow.flavor == ParticleFlavor.EMPTY) {
+            this.moveInto(particleBelow);
+        }
+    }
+
 }
