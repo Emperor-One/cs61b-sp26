@@ -1,4 +1,7 @@
 import java.util.Map;
+
+import edu.princeton.cs.algs4.StdRandom;
+
 import java.awt.Color;
 
 public class Particle {
@@ -66,6 +69,34 @@ public class Particle {
 
         if (this.flavor != ParticleFlavor.BARRIER) {
             this.fall(neighbors);
+        }
+
+        if (this.flavor == ParticleFlavor.WATER) {
+            this.flow(neighbors);
+        }
+    }
+
+    public void flow(Map<Direction, Particle> neighbors) {
+        int randomAction = StdRandom.uniformInt(3);
+
+        switch (randomAction) {
+            case 0:
+                return;
+            case 1:
+                Particle leftNeighbor = neighbors.get(Direction.LEFT);
+                if (leftNeighbor.flavor == ParticleFlavor.EMPTY) {
+                    this.moveInto(leftNeighbor);
+                }
+                return;
+            case 2:
+                Particle rightNeighbor = neighbors.get(Direction.RIGHT);
+                if (rightNeighbor.flavor == ParticleFlavor.EMPTY) {
+                    this.moveInto(rightNeighbor);
+                }
+                return;
+            default:
+                System.err.println("[-] [flow] Impossible case reached!");
+                return;
         }
     }
 
