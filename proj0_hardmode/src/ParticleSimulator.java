@@ -90,6 +90,7 @@ public class ParticleSimulator {
         for (int i = 0; i < this.width; i++) {
             for (int j = 0; j < this.height; j++) {
                 this.particles[i][j].action(getNeighbors(i, j));
+                this.particles[i][j].decrementLifespan();
             }
         }
     }

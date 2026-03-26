@@ -34,12 +34,19 @@ public class Particle {
             case ParticleFlavor.FOUNTAIN:
                 return Color.CYAN;
             case ParticleFlavor.PLANT:
-                return new Color(0, 255, 0);
+                double ratio = (double) Math.max(0, Math.min(lifespan, PLANT_LIFESPAN)) / PLANT_LIFESPAN;
+                int g = 120 + (int) Math.round((255 - 120) * ratio);
+                return new Color(0, g, 0);
             case ParticleFlavor.FIRE:
-                return new Color(255, 0, 0);
+                ratio = (double) Math.max(0, Math.min(lifespan, FIRE_LIFESPAN)) / FIRE_LIFESPAN;
+                int r = (int) Math.round(255 * ratio);
+                return new Color(r, 0, 0);
             case ParticleFlavor.FLOWER:
-                return new Color(255, 141, 161);
-        
+                ratio = (double) Math.max(0, Math.min(lifespan, FLOWER_LIFESPAN)) / FLOWER_LIFESPAN;
+                r = 120 + (int) Math.round((255 - 120) * ratio);
+                g = 70 + (int) Math.round((141 - 70) * ratio);
+                int b = 80 + (int) Math.round((161 - 80) * ratio);
+                return new Color(r, g, b);
             default:
                 break;
         }
@@ -132,6 +139,15 @@ public class Particle {
                 return;
             default:
                 return;
+        }
+    }
+
+    public void decrementLifespan() {
+        if (this.lifespan > 0) {
+            this.lifespan--;
+        } else if (this.lifespan == 0) {
+            this.flavor = ParticleFlavor.EMPTY;
+            this.lifespan = -1;
         }
     }
 }
