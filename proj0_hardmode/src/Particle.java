@@ -85,6 +85,10 @@ public class Particle {
         if (this.flavor == ParticleFlavor.FLOWER || this.flavor == ParticleFlavor.PLANT) {
             this.grow(neighbors);
         }
+
+        if (this.flavor == ParticleFlavor.FIRE) {
+            this.burn(neighbors);
+        }
     }
 
     public void flow(Map<Direction, Particle> neighbors) {
@@ -148,6 +152,19 @@ public class Particle {
         } else if (this.lifespan == 0) {
             this.flavor = ParticleFlavor.EMPTY;
             this.lifespan = -1;
+        }
+    }
+
+    public void burn(Map<Direction, Particle> neighbors) {
+        int randomAction = StdRandom.uniformInt(10);
+
+        for (Particle particle : neighbors.values()) {
+            if (randomAction >= 0 && randomAction < 4) {
+                if (particle.flavor == ParticleFlavor.PLANT || particle.flavor == ParticleFlavor.FLOWER) {
+                    particle.flavor = this.flavor;
+                    particle.lifespan = FIRE_LIFESPAN;
+                }
+            }
         }
     }
 }
