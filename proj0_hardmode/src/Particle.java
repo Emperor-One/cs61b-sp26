@@ -74,6 +74,10 @@ public class Particle {
         if (this.flavor == ParticleFlavor.WATER) {
             this.flow(neighbors);
         }
+
+        if (this.flavor == ParticleFlavor.FLOWER || this.flavor == ParticleFlavor.PLANT) {
+            this.grow(neighbors);
+        }
     }
 
     public void flow(Map<Direction, Particle> neighbors) {
@@ -100,4 +104,34 @@ public class Particle {
         }
     }
 
+    public void copy(Particle other) {
+        other.flavor = this.flavor;
+        other.lifespan = this.lifespan;
+    }
+
+    public void grow(Map<Direction, Particle> neighbors) {
+        int randomAction = StdRandom.uniformInt(10);
+        switch (randomAction) {
+            case 0:
+                Particle upNeighbor = neighbors.get(Direction.UP);
+                if (upNeighbor.flavor == ParticleFlavor.EMPTY) {
+                    this.copy(upNeighbor);
+                }
+                return;
+            case 1:
+                Particle leftNeighbor = neighbors.get(Direction.LEFT);
+                if (leftNeighbor.flavor == ParticleFlavor.EMPTY) {
+                    this.copy(leftNeighbor);
+                }
+                return;
+            case 2:
+                Particle rightNeighbor = neighbors.get(Direction.RIGHT);
+                if (rightNeighbor.flavor == ParticleFlavor.EMPTY) {
+                    this.copy(rightNeighbor);
+                }
+                return;
+            default:
+                return;
+        }
+    }
 }
