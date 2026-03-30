@@ -41,7 +41,11 @@ public class IntList {
      */
     public static IntList incrRecursiveDestructive(IntList L, int x) {
         // TODO: Fill in this code
-        return null;
+        L.first += x;
+        if (L.rest != null)  {
+            incrRecursiveDestructive(L.rest, x);
+        }
+        return L;
     }
 
     /*
