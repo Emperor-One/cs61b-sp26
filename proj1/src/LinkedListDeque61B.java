@@ -83,7 +83,7 @@ public class LinkedListDeque61B<T> implements Deque61B<T> {
         T removedItem = sentinel.next.item;
         sentinel.next = sentinel.next.next;
         sentinel.next.prev = sentinel;
-        size -= 1;
+        size = !isEmpty() ? size - 1 : 0;
         return removedItem;
     }
 
@@ -92,7 +92,7 @@ public class LinkedListDeque61B<T> implements Deque61B<T> {
         T removedItem = sentinel.prev.item;
         sentinel.prev = sentinel.prev.prev;
         sentinel.prev.next = sentinel;
-        size -= 1;
+        size = !isEmpty() ? size - 1 : 0;
         return removedItem;
     }
 

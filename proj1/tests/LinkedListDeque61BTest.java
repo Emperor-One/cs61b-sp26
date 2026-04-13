@@ -65,10 +65,36 @@ public class LinkedListDeque61BTest {
     }
 
     @Test
+    /** This test checks size on empty and after empty lists. */
+    public void testSizeEmpty() {
+        // Arrange
+        Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
+        lld1.addFirst(1);
+        lld1.addFirst(2);
+        lld1.removeFirst();
+        lld1.removeFirst();
+        
+        // Act & Assert
+        assertThat(lld1.size()).isEqualTo(0);
+
+        // Arrange
+        lld1.removeFirst();
+        lld1.removeFirst();
+        lld1.removeLast();
+        
+        // Act & Assert
+        assertThat(lld1.size()).isEqualTo(0);
+
+    }
+
+    @Test
     /** This test checks if the list isEmpty() */
     public void testIsEmpty() {
         Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
         assertThat(lld1.isEmpty()).isTrue();
+
+        lld1.addFirst(1);
+        assertThat(lld1.isEmpty()).isFalse();
     }
 
     @Test
