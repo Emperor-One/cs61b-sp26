@@ -110,4 +110,42 @@ public class LinkedListDeque61BTest {
         Deque61B<Integer> lld2 = new LinkedListDeque61B<>();
         assertThat(lld2.getFirst()).isNull();
     }
+
+    @Test
+    /** This test checks iterative get by index */
+    public void testGet() {
+        // Arrange
+        Deque61B<String> lld1 = new LinkedListDeque61B<>(); 
+        lld1.addLast("apple");
+        lld1.addLast("banana");
+        lld1.addLast("orange");
+
+        // Act
+        String thirdValue = lld1.get(2);
+
+        // Assert
+        assertThat(thirdValue).isEqualTo("orange");
+
+
+        // Arrange
+        Deque61B<String> lld2 = new LinkedListDeque61B<>(); 
+        lld1.addLast("apple");
+        lld1.addLast("banana");
+
+        // Act
+        String tweniethValue = lld2.get(20);
+
+        // Assert
+        assertThat(tweniethValue).isNull();
+
+
+        // Arrange
+        Deque61B<String> lld3 = new LinkedListDeque61B<>();
+        
+        // Act
+        String firstValue = lld3.get(0);
+
+        // Assert
+        assertThat(firstValue).isNull();
+    }
 }

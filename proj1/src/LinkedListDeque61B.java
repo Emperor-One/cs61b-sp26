@@ -41,8 +41,13 @@ public class LinkedListDeque61B<T> implements Deque61B<T> {
 
     @Override
     public T get(int index) {
-        // TODO Auto-generated method stub
-        return null;
+        Node current = sentinel.next;
+        while (index != 0 && current != sentinel) {
+            index -= 1;
+            current = current.next;
+        }
+
+        return current.item;
     }
 
     @Override
