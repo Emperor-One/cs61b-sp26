@@ -2,8 +2,8 @@ import java.util.List;
 import java.util.ArrayList;
 
 public class LinkedListDeque61B<T> implements Deque61B<T> {
-    public Node sentinel;
-    public int size;
+    private Node sentinel;
+    private int size;
 
     private class Node {
         T item;
@@ -60,11 +60,18 @@ public class LinkedListDeque61B<T> implements Deque61B<T> {
         return sentinel.prev.item;
     }
 
-    @Override
-    public T getRecursive(int index) {
-        // TODO Auto-generated method stub
-        return null;
+    private T getRecursive(int index, Node current) {
+        if (index == 0 || current == sentinel) {
+            return current.item;
+        }
+        return getRecursive(index - 1, current.next);
     }
+
+    @Override
+    public T getRecursive (int index) {
+        return getRecursive(index, sentinel.next);
+    }
+
 
     @Override
     public boolean isEmpty() {

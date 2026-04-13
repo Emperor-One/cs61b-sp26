@@ -1,5 +1,3 @@
-import jh61b.utils.Reflection;
-import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 
 import static com.google.common.truth.Truth.assertThat;
@@ -147,5 +145,69 @@ public class LinkedListDeque61BTest {
 
         // Assert
         assertThat(firstValue).isNull();
+
+        // Arrange
+        Deque61B<String> lld4 = new LinkedListDeque61B<>();
+        lld4.addLast("apple");
+        lld4.addLast("banana");
+
+        // Act
+        String invalidValue = lld4.get(-100);
+
+        // Assert
+        assertWithMessage("Test negative indexes")
+            .that(invalidValue)
+            .isNull();
+    }
+
+    @Test
+    /** This test checks recursive get by index */
+    public void testRecursiveGet() {
+        // Arrange
+        Deque61B<String> lld1 = new LinkedListDeque61B<>(); 
+        lld1.addLast("apple");
+        lld1.addLast("banana");
+        lld1.addLast("orange");
+
+        // Act
+        String thirdValue = lld1.getRecursive(2);
+
+        // Assert
+        assertThat(thirdValue).isEqualTo("orange");
+
+
+        // Arrange
+        Deque61B<String> lld2 = new LinkedListDeque61B<>(); 
+        lld1.addLast("apple");
+        lld1.addLast("banana");
+
+        // Act
+        String tweniethValue = lld2.getRecursive(20);
+
+        // Assert
+        assertThat(tweniethValue).isNull();
+
+
+        // Arrange
+        Deque61B<String> lld3 = new LinkedListDeque61B<>();
+        
+        // Act
+        String firstValue = lld3.getRecursive(0);
+
+        // Assert
+        assertThat(firstValue).isNull();
+
+        // Arrange
+        Deque61B<String> lld4 = new LinkedListDeque61B<>();
+        lld4.addLast("apple");
+        lld4.addLast("banana");
+
+        // Act
+        String invalidValue = lld4.get(-100);
+
+        // Assert
+        assertWithMessage("Test negative indexes")
+            .that(invalidValue)
+            .isNull();
     }
 }
