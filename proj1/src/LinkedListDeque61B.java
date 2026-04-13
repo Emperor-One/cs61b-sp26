@@ -3,6 +3,7 @@ import java.util.ArrayList;
 
 public class LinkedListDeque61B<T> implements Deque61B<T> {
     public Node sentinel;
+    public int size;
 
     private class Node {
         T item;
@@ -27,6 +28,7 @@ public class LinkedListDeque61B<T> implements Deque61B<T> {
         Node first =  new Node(x, sentinel, sentinel.next);
         sentinel.next.prev = first;
         sentinel.next = first;
+        size += 1;
     }
 
     @Override
@@ -34,6 +36,7 @@ public class LinkedListDeque61B<T> implements Deque61B<T> {
         Node last = new Node(x, sentinel.prev, sentinel);
         sentinel.prev.next = last;  
         sentinel.prev = last;
+        size += 1;
     }
 
     @Override
@@ -44,14 +47,12 @@ public class LinkedListDeque61B<T> implements Deque61B<T> {
 
     @Override
     public T getFirst() {
-        // TODO Auto-generated method stub
-        return null;
+        return sentinel.next.item;
     }
 
     @Override
     public T getLast() {
-        // TODO Auto-generated method stub
-        return null;
+        return sentinel.prev.item;
     }
 
     @Override
@@ -62,8 +63,7 @@ public class LinkedListDeque61B<T> implements Deque61B<T> {
 
     @Override
     public boolean isEmpty() {
-        // TODO Auto-generated method stub
-        return false;
+        return size == 0;
     }
 
     @Override
@@ -80,8 +80,7 @@ public class LinkedListDeque61B<T> implements Deque61B<T> {
 
     @Override
     public int size() {
-        // TODO Auto-generated method stub
-        return 0;
+        return size;
     }
 
     @Override

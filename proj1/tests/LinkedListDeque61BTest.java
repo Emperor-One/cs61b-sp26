@@ -65,11 +65,49 @@ public class LinkedListDeque61BTest {
         lld1.addFirst(10);
         assertThat(lld1.size()).isEqualTo(1);
     }
-    
+
     @Test
     /** This test checks if the list isEmpty() */
     public void testIsEmpty() {
         Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
         assertThat(lld1.isEmpty()).isTrue();
+    }
+
+    @Test
+    /** This test checks if get first returns the correct element */
+    public void testGetFirst() {
+        // Arrange
+        Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
+        lld1.addFirst(10);
+        lld1.addFirst(5);
+        lld1.addFirst(0);
+
+        // Act
+        int firstElement = lld1.getFirst();
+
+        // Assert
+        assertThat(firstElement).isEqualTo(0);
+
+        Deque61B<Integer> lld2 = new LinkedListDeque61B<>();
+        assertThat(lld2.getFirst()).isNull();
+    }
+
+    @Test
+    /** This test checks if get last returns the correct element */
+    public void testGetLast() {
+        // Arrange
+        Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
+        lld1.addFirst(10);
+        lld1.addFirst(5);
+        lld1.addFirst(0);
+
+        // Act
+        int lastElement = lld1.getLast();
+
+        // Assert
+        assertThat(lastElement).isEqualTo(10);
+
+        Deque61B<Integer> lld2 = new LinkedListDeque61B<>();
+        assertThat(lld2.getFirst()).isNull();
     }
 }
