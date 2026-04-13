@@ -210,4 +210,45 @@ public class LinkedListDeque61BTest {
             .that(invalidValue)
             .isNull();
     }
+
+    @Test
+    /** This test performs multiple removeFirst and removeLast calls
+     *  together with addFirst and addLast
+     */
+    public void testRemoveFirstandRemoveLast() {
+        Deque61B<Integer> lld1 = new LinkedListDeque61B<>();
+        lld1.addFirst(0);
+        lld1.addFirst(1);
+        lld1.removeFirst(); // [0]
+        assertThat(lld1.toList()).containsExactly(0).inOrder();
+        lld1.addLast(2);
+        lld1.addLast(3); // 
+        lld1.removeLast(); // [0, 2]
+        assertThat(lld1.toList()).containsExactly(0, 2).inOrder();
+        lld1.removeLast(); // [0]
+        assertThat(lld1.toList()).containsExactly(0).inOrder();
+        lld1.removeLast(); // []
+        assertThat(lld1.toList()).containsExactly().inOrder();
+        lld1.removeFirst(); // []
+        assertThat(lld1.toList()).containsExactly().inOrder();
+        lld1.removeLast(); // []
+        assertThat(lld1.toList()).containsExactly().inOrder();
+        lld1.addFirst(0);
+        lld1.addFirst(1);
+        lld1.removeFirst(); // [0]
+        assertThat(lld1.toList()).containsExactly(0).inOrder();
+        lld1.addLast(2);
+        lld1.addLast(3); // 
+        lld1.removeFirst(); // [2, 3]
+        assertThat(lld1.toList()).containsExactly(2, 3).inOrder();
+        lld1.removeLast(); // [2]
+        assertThat(lld1.toList()).containsExactly(2).inOrder();
+        lld1.removeFirst(); // []
+        assertThat(lld1.toList()).containsExactly().inOrder();
+        lld1.addLast(1);
+        lld1.addLast(2);
+        lld1.addLast(3);
+        lld1.removeFirst(); // [2, 3]
+        assertThat(lld1.toList()).containsExactly(2, 3).inOrder();
+    }
 }
